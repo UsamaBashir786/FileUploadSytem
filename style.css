@@ -1,0 +1,272 @@
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            min-height: 100vh;
+        }
+
+        /* shadcn/ui design tokens */
+        :root {
+            --background: 0 0% 100%;
+            --foreground: 222.2 84% 4.9%;
+            --card: 0 0% 100%;
+            --card-foreground: 222.2 84% 4.9%;
+            --popover: 0 0% 100%;
+            --popover-foreground: 222.2 84% 4.9%;
+            --primary: 221.2 83.2% 53.3%;
+            --primary-foreground: 210 40% 98%;
+            --secondary: 210 40% 96.1%;
+            --secondary-foreground: 222.2 47.4% 11.2%;
+            --muted: 210 40% 96.1%;
+            --muted-foreground: 215.4 16.3% 46.9%;
+            --accent: 210 40% 96.1%;
+            --accent-foreground: 222.2 47.4% 11.2%;
+            --destructive: 0 84.2% 60.2%;
+            --destructive-foreground: 210 40% 98%;
+            --border: 214.3 31.8% 91.4%;
+            --input: 214.3 31.8% 91.4%;
+            --ring: 221.2 83.2% 53.3%;
+            --radius: 0.5rem;
+            --chart-1: 221.2 83.2% 53.3%;
+            --chart-2: 142.1 76.2% 36.3%;
+            --chart-3: 262.1 83.3% 57.8%;
+            --chart-4: 316.6 73.1% 52.4%;
+            --chart-5: 24.6 95% 53.1%;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: hsl(var(--muted));
+            border-radius: 100px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: hsl(var(--muted-foreground) / 0.3);
+            border-radius: 100px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: hsl(var(--muted-foreground) / 0.5);
+        }
+
+        /* shadcn button */
+        .shadcn-button {
+            background-color: hsl(var(--primary));
+            color: hsl(var(--primary-foreground));
+            font-weight: 500;
+            font-size: 0.875rem;
+            padding: 0.625rem 1.25rem;
+            border-radius: calc(var(--radius) - 0.125rem);
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .shadcn-button:hover {
+            background-color: hsl(var(--primary) / 0.9);
+        }
+
+        .shadcn-button:focus-visible {
+            outline: 2px solid hsl(var(--ring));
+            outline-offset: 2px;
+        }
+
+        .shadcn-button-outline {
+            background-color: transparent;
+            border: 1px solid hsl(var(--border));
+            color: hsl(var(--foreground));
+        }
+
+        .shadcn-button-outline:hover {
+            background-color: hsl(var(--secondary));
+            border-color: hsl(var(--border));
+        }
+
+        .shadcn-button-ghost {
+            background-color: transparent;
+            color: hsl(var(--foreground));
+        }
+
+        .shadcn-button-ghost:hover {
+            background-color: hsl(var(--secondary));
+        }
+
+        .shadcn-button-destructive {
+            background-color: hsl(var(--destructive));
+            color: hsl(var(--destructive-foreground));
+        }
+
+        .shadcn-button-destructive:hover {
+            background-color: hsl(var(--destructive) / 0.9);
+        }
+
+        .shadcn-button-success {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .shadcn-button-success:hover {
+            background-color: #059669;
+        }
+
+        .shadcn-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* file upload area */
+        .dropzone {
+            border: 2px dashed hsl(var(--border));
+            border-radius: calc(var(--radius) * 2);
+            background-color: hsl(var(--secondary) / 0.3);
+            transition: all 0.15s;
+            cursor: pointer;
+        }
+
+        .dropzone:hover {
+            border-color: hsl(var(--primary) / 0.5);
+            background-color: hsl(var(--secondary) / 0.5);
+        }
+
+        .dropzone.dragover {
+            border-color: hsl(var(--primary));
+            background-color: hsl(var(--primary) / 0.05);
+        }
+
+        /* file item */
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: calc(var(--radius) - 0.125rem);
+            background-color: hsl(var(--background));
+            border: 1px solid hsl(var(--border));
+            transition: all 0.15s;
+        }
+
+        .file-item:hover {
+            background-color: hsl(var(--secondary) / 0.3);
+            border-color: hsl(var(--primary) / 0.3);
+        }
+
+        .file-progress {
+            height: 0.5rem;
+            border-radius: 100px;
+            background-color: hsl(var(--secondary));
+            overflow: hidden;
+        }
+
+        .file-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--chart-3)));
+            border-radius: 100px;
+            transition: width 0.3s ease;
+        }
+
+        /* file icon colors */
+        .file-icon-image { color: #10b981; }
+        .file-icon-pdf { color: #ef4444; }
+        .file-icon-word { color: #2563eb; }
+        .file-icon-excel { color: #16a34a; }
+        .file-icon-zip { color: #f59e0b; }
+        .file-icon-default { color: #6b7280; }
+
+        /* stat card */
+        .stat-card {
+            background-color: hsl(var(--background));
+            border: 1px solid hsl(var(--border));
+            border-radius: calc(var(--radius) - 0.125rem);
+            padding: 1rem;
+        }
+
+        /* type badge */
+        .type-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 100px;
+            font-size: 0.625rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* ===== FILTER BUTTONS STYLES ===== */
+        .filter-container {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            background-color: hsl(var(--background));
+            border: 1px solid hsl(var(--border));
+            border-radius: calc(var(--radius) - 0.125rem);
+            padding: 0.25rem;
+            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        }
+
+        .filter-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.375rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: calc(var(--radius) - 0.25rem);
+            color: hsl(var(--muted-foreground));
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            color: hsl(var(--foreground));
+            background-color: hsl(var(--secondary) / 0.7);
+        }
+
+        .filter-btn.active {
+            background-color: hsl(var(--primary));
+            color: hsl(var(--primary-foreground));
+            box-shadow: 0 1px 3px 0 hsl(var(--primary) / 0.3);
+        }
+
+        .filter-btn.active:hover {
+            background-color: hsl(var(--primary) / 0.9);
+        }
+
+        .filter-btn i {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        /* Filter button variants for different types */
+        .filter-btn[data-filter="images"]:not(.active):hover i {
+            color: #10b981;
+        }
+
+        .filter-btn[data-filter="documents"]:not(.active):hover i {
+            color: #2563eb;
+        }
+
+        .filter-btn[data-filter="archives"]:not(.active):hover i {
+            color: #f59e0b;
+        }
+
+        .filter-btn.active i {
+            color: white;
+        }

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload</title>
+    <link rel="shortcut icon" href="fav.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- navbar -->
+    <nav class="border-b bg-white/50 backdrop-blur-sm sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="cloud-upload" class="w-6 h-6 text-primary"></i>
+                    <span class="font-semibold text-lg">uploadhub</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-1 text-sm text-muted-foreground">
+                        <i data-lucide="hard-drive" class="w-4 h-4"></i>
+                        <span id="storageUsed">0 MB</span> / <span id="storageTotal">100 MB</span>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                        <i data-lucide="user" class="w-4 h-4 text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- main content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold tracking-tight">File Upload</h1>
+            <p class="text-muted-foreground mt-1">Upload, manage, and organize your files</p>
+        </div>
+
+        <!-- stats grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-8">
+            <div class="stat-card">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm text-muted-foreground">Total files</span>
+                    <i data-lucide="files" class="w-4 h-4 text-muted-foreground"></i>
+                </div>
+                <span class="text-2xl font-semibold" id="totalFiles">0</span>
+            </div>
+            <div class="stat-card">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm text-muted-foreground">Images</span>
+                    <i data-lucide="image" class="w-4 h-4 text-emerald-500"></i>
+                </div>
+                <span class="text-2xl font-semibold" id="imageCount">0</span>
+            </div>
+            <div class="stat-card">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm text-muted-foreground">Documents</span>
+                    <i data-lucide="file-text" class="w-4 h-4 text-blue-500"></i>
+                </div>
+                <span class="text-2xl font-semibold" id="documentCount">0</span>
+            </div>
+            <div class="stat-card">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm text-muted-foreground">Archives</span>
+                    <i data-lucide="archive" class="w-4 h-4 text-amber-500"></i>
+                </div>
+                <span class="text-2xl font-semibold" id="archiveCount">0</span>
+            </div>
+        </div>
+
+        <!-- upload area -->
+        <div class="bg-white rounded-xl border p-8 mb-8">
+            <div 
+                id="dropzone" 
+                class="dropzone flex flex-col items-center justify-center p-12 text-center"
+            >
+                <div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                    <i data-lucide="cloud-upload" class="w-10 h-10 text-primary"></i>
+                </div>
+                <h3 class="text-lg font-medium mb-2">Drag & drop files here</h3>
+                <p class="text-sm text-muted-foreground mb-4">or click to browse from your computer</p>
+                <input 
+                    type="file" 
+                    id="fileInput" 
+                    multiple 
+                    class="hidden"
+                    accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.rar,.txt"
+                >
+                <button id="browseBtn" class="shadcn-button">
+                    <i data-lucide="folder-open" class="w-4 h-4"></i>
+                    Choose files
+                </button>
+                <p class="text-xs text-muted-foreground mt-4">
+                    Supported: Images, PDF, Word, Excel, ZIP, TXT (Max 10MB each)
+                </p>
+            </div>
+        </div>
+
+        <!-- filters and actions -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <div class="flex items-center gap-2 bg-white rounded-lg border p-1 flex-wrap w-full sm:w-auto">
+                <button class="filter-btn active" data-filter="all">
+                    <i data-lucide="layout-grid"></i>
+                    All files
+                </button>
+                <button class="filter-btn" data-filter="images">
+                    <i data-lucide="image"></i>
+                    Images
+                </button>
+                <button class="filter-btn" data-filter="documents">
+                    <i data-lucide="file-text"></i>
+                    Documents
+                </button>
+                <button class="filter-btn" data-filter="archives">
+                    <i data-lucide="archive"></i>
+                    Archives
+                </button>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="clearAllBtn" class="shadcn-button-ghost shadcn-button text-sm px-3 py-1.5">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    Clear all
+                </button>
+                <button id="downloadAllBtn" class="shadcn-button-outline shadcn-button text-sm px-3 py-1.5">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    Download all
+                </button>
+            </div>
+        </div>
+
+        <!-- files list -->
+        <div class="bg-white rounded-xl border">
+            <div class="p-4 border-b bg-slate-50/50">
+                <div class="grid grid-cols-12 gap-4 text-xs font-medium text-muted-foreground">
+                    <div class="col-span-5">File name</div>
+                    <div class="col-span-2">Type</div>
+                    <div class="col-span-2">Size</div>
+                    <div class="col-span-2">Progress</div>
+                    <div class="col-span-1"></div>
+                </div>
+            </div>
+            <div id="fileList" class="divide-y max-h-[400px] overflow-y-auto">
+                <!-- files will be injected here -->
+            </div>
+            
+            <!-- empty state -->
+            <div id="emptyState" class="flex flex-col items-center justify-center py-16 px-4">
+                <i data-lucide="cloud-off" class="w-16 h-16 stroke-1 text-slate-300 mb-4"></i>
+                <h3 class="text-lg font-medium text-slate-700 mb-1">No files yet</h3>
+                <p class="text-sm text-slate-500 text-center mb-4">Upload your first file to get started</p>
+                <button id="emptyUploadBtn" class="shadcn-button text-sm">
+                    <i data-lucide="upload" class="w-4 h-4"></i>
+                    Upload files
+                </button>
+            </div>
+        </div>
+
+        <!-- footer note -->
+        <div class="mt-6 text-center text-xs text-muted-foreground">
+            <p>🚀 shadcn/ui file upload — drag & drop, previews, and file management</p>
+        </div>
+    </main>
+    <script src="js.js"></script>
+</body>
+</html>
